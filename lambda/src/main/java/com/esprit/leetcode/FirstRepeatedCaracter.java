@@ -1,10 +1,7 @@
 package com.esprit.leetcode;
 
 import javax.swing.text.html.Option;
-import java.util.HashSet;
-import java.util.LinkedHashMap;
-import java.util.Optional;
-import java.util.Set;
+import java.util.*;
 import java.util.function.Function;
 import java.util.stream.Collectors;
 
@@ -13,6 +10,8 @@ public class FirstRepeatedCaracter {
         System.out.println( findFistRepeated("swiss"));
         System.out.println(findFistRepeated_("swiss").orElseThrow());
         System.out.println(findFistRepeated__("swiss").orElseThrow());
+        System.out.println(firstRepeated("swiss").orElseThrow());
+        System.out.println(firstNonRepeated("swiss").orElseThrow());
     }
 
     // Without Java 8
@@ -53,4 +52,29 @@ public class FirstRepeatedCaracter {
                 .mapToObj(c-> (char) c)
                 .findFirst();
     }
+
+    public static Optional<Character> firstRepeated(String s) {
+        Set<Integer> seen = new HashSet<>();
+
+        return s.chars()
+                .filter(seen::add)
+                .mapToObj(c-> (char) c)
+                .findFirst();
+    }
+
+    public static Optional<Character> firstNonRepeated(String s) {
+        Map<Character, Integer> map = new HashMap<>();
+        for (int i = 0; i < s.length(); i++) {
+            map.put(s.charAt(i), map.getOrDefault(s.charAt(i), 0) + 1);
+        }
+
+        for (Map.Entry<Character, Integer> entry : map.entrySet()) {
+            if (entry.getValue() == 1) {
+                return Optional.of(entry.getKey());
+            }
+        }
+        return Optional.empty();
+
+    }
+
 }

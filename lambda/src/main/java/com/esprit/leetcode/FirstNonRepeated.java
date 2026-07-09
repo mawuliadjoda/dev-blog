@@ -10,7 +10,12 @@ public class FirstNonRepeated {
 
         Map<Integer, Long> freq = s.chars()
                 .boxed()
-                .collect(Collectors.groupingBy(Function.identity(), LinkedHashMap::new, Collectors.counting()));
+                .collect(Collectors.groupingBy(
+                        Function.identity(),
+                        LinkedHashMap::new,
+                        Collectors.counting())
+                );
+
 
 
         HashMap<Integer, Long> map = s.chars()
